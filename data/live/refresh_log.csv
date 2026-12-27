@@ -5,3 +5,6 @@ run_timestamp_utc,source,status,records_fetched,records_inserted,records_updated
 2026-12-27T11:28:56+00:00,USGS,SUCCESS,250,0,250,
 2026-12-27T11:28:56+00:00,NASA_EONET,SUCCESS,200,0,200,
 2026-12-27T11:28:56+00:00,GDACS,SUCCESS,137,0,137,
+2026-12-27T17:46:48+00:00,USGS,SUCCESS,250,6,244,
+2026-12-27T17:46:48+00:00,NASA_EONET,FAILED,0,0,0,"HTTPSConnectionPool(host='eonet.gsfc.nasa.gov', port=443): Max retries exceeded with url: /api/v3/events?status=open&limit=200 (Caused by NewConnectionError(""HTTPSConnection(host='eonet.gsfc.nasa.gov', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable""))"
+2026-12-27T17:46:48+00:00,GDACS,FAILED,0,0,0,"HTTPSConnectionPool(host='www.gdacs.org', port=443): Max retries exceeded with url: /xml/rss.xml (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.gdacs.org', port=443) at 0x7feb85ca0ef0>, 'Connection to www.gdacs.org timed out. (connect timeout=20)'))"
