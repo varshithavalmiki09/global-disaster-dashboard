@@ -1,0 +1,25 @@
+{
+  "etl_run_utc": "2026-12-27T11:17:24.372420+00:00",
+  "raw_file": "global_disaster_response_2018_2024.csv",
+  "raw_rows": 50000,
+  "clean_rows": 50000,
+  "exact_duplicates": 0,
+  "same_day_country_type_rows": 2299,
+  "total_nulls": 0,
+  "date_min": "2018-01-01",
+  "date_max": "2024-12-31",
+  "countries": 20,
+  "disaster_types": 10,
+  "coord_mismatch_count": 49047,
+  "coord_mismatch_pct": 98.09,
+  "zero_casualty_events": 136,
+  "totals": {
+    "casualties": 5029557,
+    "economic_loss_usd": 253429672413.26,
+    "aid_amount_usd": 12500016456.47,
+    "avg_severity": 5.02,
+    "avg_response_time_hours": 12.18,
+    "avg_efficiency_score": 87.57,
+    "avg_recovery_days": 49.68
+  }
+}

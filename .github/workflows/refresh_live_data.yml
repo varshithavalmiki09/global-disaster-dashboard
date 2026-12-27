@@ -1,0 +1,40 @@
+name: Refresh Live Disaster Feeds
+
+on:
+  schedule:
+    # Run every 6 hours UTC
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh-live-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install minimal ingestion dependencies
+        run: pip install pandas requests
+
+      - name: Fetch USGS, NASA EONET v3, and GDACS feeds
+        run: python -m src.live_ingest
+
+      - name: Commit updated live CSV and status JSON if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/live/fact_live_events.csv data/live/refresh_log.csv data/live/live_status.json
+          if git diff --cached --quiet; then
+            echo "No live feed changes to commit."
+          else
+            git commit -m "chore(data): automated live disaster feed refresh"
+            git push
+          fi

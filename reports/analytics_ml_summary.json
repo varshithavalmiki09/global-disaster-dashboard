@@ -1,0 +1,285 @@
+{
+  "statistical_analysis": {
+    "uniformity_tests": {
+      "country": {
+        "chi2": 22.04,
+        "p_value": 0.2822,
+        "uniform_at_0_05": true
+      },
+      "disaster_type": {
+        "chi2": 8.03,
+        "p_value": 0.5314,
+        "uniform_at_0_05": true
+      },
+      "year": {
+        "chi2": 6.74,
+        "p_value": 0.3451,
+        "uniform_at_0_05": true
+      },
+      "month_day_adjusted": {
+        "chi2": 5.72,
+        "p_value": 0.8916,
+        "uniform_at_0_05": true
+      }
+    },
+    "iqr_outliers": {
+      "casualties": {
+        "q1": 51.0,
+        "q3": 138.0,
+        "upper_fence": 268.5,
+        "outliers_count": 889,
+        "outliers_pct": 1.78
+      },
+      "economic_loss_usd": {
+        "q1": 2585513.48,
+        "q3": 6950614.61,
+        "upper_fence": 13498266.3,
+        "outliers_count": 885,
+        "outliers_pct": 1.77
+      },
+      "response_time_hours": {
+        "q1": 6.27,
+        "q3": 15.45,
+        "upper_fence": 29.22,
+        "outliers_count": 2522,
+        "outliers_pct": 5.04
+      },
+      "aid_amount_usd": {
+        "q1": 142966.34,
+        "q3": 335225.93,
+        "upper_fence": 623615.32,
+        "outliers_count": 792,
+        "outliers_pct": 1.58
+      },
+      "recovery_days": {
+        "q1": 36.0,
+        "q3": 63.0,
+        "upper_fence": 103.5,
+        "outliers_count": 111,
+        "outliers_pct": 0.22
+      }
+    },
+    "zscore_3sigma_loss_or_casualties": 870,
+    "pearson_correlations": {
+      "severity_index": {
+        "severity_index": 1.0,
+        "casualties": 0.602,
+        "economic_loss_usd": 0.602,
+        "response_time_hours": -0.676,
+        "aid_amount_usd": 0.672,
+        "response_efficiency_score": 0.6,
+        "recovery_days": 0.969
+      },
+      "casualties": {
+        "severity_index": 0.602,
+        "casualties": 1.0,
+        "economic_loss_usd": 0.373,
+        "response_time_hours": -0.406,
+        "aid_amount_usd": 0.402,
+        "response_efficiency_score": 0.359,
+        "recovery_days": 0.582
+      },
+      "economic_loss_usd": {
+        "severity_index": 0.602,
+        "casualties": 0.373,
+        "economic_loss_usd": 1.0,
+        "response_time_hours": -0.406,
+        "aid_amount_usd": 0.4,
+        "response_efficiency_score": 0.36,
+        "recovery_days": 0.582
+      },
+      "response_time_hours": {
+        "severity_index": -0.676,
+        "casualties": -0.406,
+        "economic_loss_usd": -0.406,
+        "response_time_hours": 1.0,
+        "aid_amount_usd": -0.455,
+        "response_efficiency_score": -0.887,
+        "recovery_days": -0.654
+      },
+      "aid_amount_usd": {
+        "severity_index": 0.672,
+        "casualties": 0.402,
+        "economic_loss_usd": 0.4,
+        "response_time_hours": -0.455,
+        "aid_amount_usd": 1.0,
+        "response_efficiency_score": 0.404,
+        "recovery_days": 0.65
+      },
+      "response_efficiency_score": {
+        "severity_index": 0.6,
+        "casualties": 0.359,
+        "economic_loss_usd": 0.36,
+        "response_time_hours": -0.887,
+        "aid_amount_usd": 0.404,
+        "response_efficiency_score": 1.0,
+        "recovery_days": 0.58
+      },
+      "recovery_days": {
+        "severity_index": 0.969,
+        "casualties": 0.582,
+        "economic_loss_usd": 0.582,
+        "response_time_hours": -0.654,
+        "aid_amount_usd": 0.65,
+        "response_efficiency_score": 0.58,
+        "recovery_days": 1.0
+      }
+    },
+    "spearman_correlations": {
+      "severity_index": {
+        "severity_index": 1.0,
+        "casualties": 0.591,
+        "economic_loss_usd": 0.589,
+        "response_time_hours": -0.638,
+        "aid_amount_usd": 0.669,
+        "response_efficiency_score": 0.532,
+        "recovery_days": 0.967
+      },
+      "casualties": {
+        "severity_index": 0.591,
+        "casualties": 1.0,
+        "economic_loss_usd": 0.372,
+        "response_time_hours": -0.402,
+        "aid_amount_usd": 0.41,
+        "response_efficiency_score": 0.34,
+        "recovery_days": 0.572
+      },
+      "economic_loss_usd": {
+        "severity_index": 0.589,
+        "casualties": 0.372,
+        "economic_loss_usd": 1.0,
+        "response_time_hours": -0.404,
+        "aid_amount_usd": 0.41,
+        "response_efficiency_score": 0.344,
+        "recovery_days": 0.57
+      },
+      "response_time_hours": {
+        "severity_index": -0.638,
+        "casualties": -0.402,
+        "economic_loss_usd": -0.404,
+        "response_time_hours": 1.0,
+        "aid_amount_usd": -0.453,
+        "response_efficiency_score": -0.798,
+        "recovery_days": -0.619
+      },
+      "aid_amount_usd": {
+        "severity_index": 0.669,
+        "casualties": 0.41,
+        "economic_loss_usd": 0.41,
+        "response_time_hours": -0.453,
+        "aid_amount_usd": 1.0,
+        "response_efficiency_score": 0.386,
+        "recovery_days": 0.648
+      },
+      "response_efficiency_score": {
+        "severity_index": 0.532,
+        "casualties": 0.34,
+        "economic_loss_usd": 0.344,
+        "response_time_hours": -0.798,
+        "aid_amount_usd": 0.386,
+        "response_efficiency_score": 1.0,
+        "recovery_days": 0.515
+      },
+      "recovery_days": {
+        "severity_index": 0.967,
+        "casualties": 0.572,
+        "economic_loss_usd": 0.57,
+        "response_time_hours": -0.619,
+        "aid_amount_usd": 0.648,
+        "response_efficiency_score": 0.515,
+        "recovery_days": 1.0
+      }
+    }
+  },
+  "ml_evaluation": {
+    "forecasting_monthly_events": {
+      "train_period": "2018-01 to 2023-12 (72 months)",
+      "test_period": "2024-01 to 2024-12 (12 months)",
+      "naive_mean_baseline": {
+        "mae": 22.01,
+        "rmse": 25.98,
+        "mape_pct": 3.77
+      },
+      "seasonal_naive_baseline": {
+        "mae": 23.75,
+        "rmse": 30.37,
+        "mape_pct": 4.12
+      },
+      "holt_winters_ets": {
+        "mae": 18.47,
+        "rmse": 21.99,
+        "mape_pct": 3.17
+      },
+      "beats_naive_mean": true,
+      "verdict": "Holt-Winters ETS beats the naive mean baseline."
+    },
+    "regression_recovery_days": {
+      "split": "80/20 random holdout (40,000 train / 10,000 test)",
+      "features": [
+        "severity_index",
+        "casualties",
+        "economic_loss_usd",
+        "response_time_hours",
+        "aid_amount_usd",
+        "response_efficiency_score"
+      ],
+      "mean_baseline": {
+        "mae": 16.32,
+        "rmse": 20.15,
+        "r2": -0.0
+      },
+      "ridge_regression": {
+        "mae": 3.98,
+        "rmse": 5.0,
+        "r2": 0.9385
+      },
+      "random_forest_regressor": {
+        "mae": 4.02,
+        "rmse": 5.05,
+        "r2": 0.9371
+      },
+      "caveat": "Very high R\u00b2 reflects the near-linear synthetic coupling (r=0.969) between severity_index and recovery_days, NOT real-world causal predictability."
+    },
+    "classification_disaster_type": {
+      "classes": 10,
+      "majority_baseline_accuracy": 0.1026,
+      "logistic_regression_accuracy": 0.1047,
+      "random_forest_accuracy": 0.0955,
+      "justified_for_production": false,
+      "verdict": "NOT justified \u2014 numeric impact features carry virtually zero signal distinguishing disaster types (accuracy \u2248 random chance ~10%)."
+    },
+    "anomaly_detection_isolation_forest": {
+      "contamination": 0.02,
+      "anomalies_flagged": 1000,
+      "anomalies_pct": 2.0,
+      "avg_severity_normal": 5.03,
+      "avg_severity_anomaly": 4.29,
+      "avg_loss_normal_usd": 5058847.35,
+      "avg_loss_anomaly_usd": 5546152.32,
+      "avg_casualties_normal": 100.49,
+      "avg_casualties_anomaly": 105.72
+    },
+    "country_clustering_kmeans": {
+      "best_k": 2,
+      "silhouette_scores": {
+        "2": 0.358,
+        "3": 0.342,
+        "4": 0.321,
+        "5": 0.317
+      },
+      "best_silhouette": 0.358,
+      "interpretation": "Low-to-moderate silhouette score confirms countries share very similar average profiles due to uniform simulation, though minor variance separates top/bottom averages."
+    }
+  },
+  "charts_generated": [
+    "01_executive_kpi_overview.png",
+    "02_disaster_type_impact.png",
+    "03_country_comparison.png",
+    "04_monthly_seasonality_heatmap.png",
+    "05_correlation_and_drivers.png",
+    "06_data_quality_coord_audit.png",
+    "07_ml_honest_evaluation.png",
+    "08_live_global_events_map.png"
+  ],
+  "interactive_map": "interactive_global_map.html"
+}

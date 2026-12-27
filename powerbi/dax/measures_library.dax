@@ -1,0 +1,289 @@
+// ============================================================================
+// Global Disaster Intelligence & Analytics Platform
+// Power BI DAX Measures Library (Star Schema: fact_disasters + dims + live)
+// Create a dedicated empty table `_Measures` to organize all measures cleanly.
+// ============================================================================
+
+
+// ----------------------------------------------------------------------------
+// 1. CORE VOLUME & IMPACT KPIs
+// ----------------------------------------------------------------------------
+
+Total Disasters =
+COUNTROWS ( fact_disasters )
+
+Total Casualties =
+SUM ( fact_disasters[casualties] )
+
+Avg Casualties per Event =
+AVERAGE ( fact_disasters[casualties] )
+
+Total Economic Loss (USD) =
+SUM ( fact_disasters[economic_loss_usd] )
+
+Total Economic Loss ($B) =
+DIVIDE ( [Total Economic Loss (USD)], 1000000000, 0 )
+
+Avg Economic Loss ($M) =
+DIVIDE ( AVERAGE ( fact_disasters[economic_loss_usd] ), 1000000, 0 )
+
+Total Aid Disbursed (USD) =
+SUM ( fact_disasters[aid_amount_usd] )
+
+Total Aid Disbursed ($B) =
+DIVIDE ( [Total Aid Disbursed (USD)], 1000000000, 0 )
+
+Aid Funding Gap (USD) =
+[Total Economic Loss (USD)] - [Total Aid Disbursed (USD)]
+
+Aid Coverage % =
+DIVIDE ( [Total Aid Disbursed (USD)], [Total Economic Loss (USD)], 0 )
+
+Loss per Casualty (USD) =
+DIVIDE ( [Total Economic Loss (USD)], [Total Casualties], BLANK () )
+
+Countries Affected =
+DISTINCTCOUNT ( fact_disasters[country_id] )
+
+Disaster Types Recorded =
+DISTINCTCOUNT ( fact_disasters[disaster_type_id] )
+
+
+// ----------------------------------------------------------------------------
+// 2. SEVERITY, RESPONSE & RECOVERY KPIs
+// ----------------------------------------------------------------------------
+
+Avg Severity Index =
+AVERAGE ( fact_disasters[severity_index] )
+
+Critical Events =
+CALCULATE (
+    [Total Disasters],
+    fact_disasters[severity_tier] = "Critical"
+)
+
+Critical Event Share % =
+DIVIDE ( [Critical Events], [Total Disasters], 0 )
+
+Climate-Related Events =
+CALCULATE (
+    [Total Disasters],
+    dim_disaster_type[is_climate_related] = 1
+)
+
+Climate-Related Share % =
+DIVIDE ( [Climate-Related Events], [Total Disasters], 0 )
+
+Avg Response Time (Hours) =
+AVERAGE ( fact_disasters[response_time_hours] )
+
+Median Response Time (Hours) =
+MEDIAN ( fact_disasters[response_time_hours] )
+
+Rapid Response <=12h % =
+DIVIDE (
+    CALCULATE ( [Total Disasters], fact_disasters[response_time_hours] <= 12 ),
+    [Total Disasters],
+    0
+)
+
+Avg Response Efficiency =
+AVERAGE ( fact_disasters[response_efficiency_score] )
+
+Efficiency Target Variance =
+[Avg Response Efficiency] - 88.0
+
+Avg Recovery Days =
+AVERAGE ( fact_disasters[recovery_days] )
+
+Prolonged Recovery >75d Events =
+CALCULATE (
+    [Total Disasters],
+    fact_disasters[recovery_days] > 75
+)
+
+
+// ----------------------------------------------------------------------------
+// 3. TIME INTELLIGENCE (YoY, MoM, Rolling Windows, Share of Total)
+// ----------------------------------------------------------------------------
+
+Disasters PY =
+CALCULATE ( [Total Disasters], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+
+Disasters YoY % =
+DIVIDE ( [Total Disasters] - [Disasters PY], [Disasters PY], BLANK () )
+
+Economic Loss PY =
+CALCULATE ( [Total Economic Loss (USD)], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+
+Economic Loss YoY % =
+DIVIDE ( [Total Economic Loss (USD)] - [Economic Loss PY], [Economic Loss PY], BLANK () )
+
+Casualties PY =
+CALCULATE ( [Total Casualties], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+
+Casualties YoY % =
+DIVIDE ( [Total Casualties] - [Casualties PY], [Casualties PY], BLANK () )
+
+Disasters PM =
+CALCULATE ( [Total Disasters], DATEADD ( dim_date[date], -1, MONTH ) )
+
+Disasters MoM % =
+DIVIDE ( [Total Disasters] - [Disasters PM], [Disasters PM], BLANK () )
+
+Disasters Rolling 3M Avg =
+AVERAGEX (
+    DATESINPERIOD ( dim_date[date], MAX ( dim_date[date] ), -3, MONTH ),
+    [Total Disasters]
+)
+
+Economic Loss YTD =
+TOTALYTD ( [Total Economic Loss (USD)], dim_date[date] )
+
+Share of Global Loss % =
+DIVIDE (
+    [Total Economic Loss (USD)],
+    CALCULATE ( [Total Economic Loss (USD)], ALL ( dim_country ) ),
+    0
+)
+
+Share of Events by Type % =
+DIVIDE (
+    [Total Disasters],
+    CALCULATE ( [Total Disasters], ALL ( dim_disaster_type ) ),
+    0
+)
+
+
+// ----------------------------------------------------------------------------
+// 4. RANKINGS & MOST AFFECTED ENTITIES
+// ----------------------------------------------------------------------------
+
+Country Loss Rank =
+RANKX (
+    ALL ( dim_country[country] ),
+    [Total Economic Loss (USD)],
+    ,
+    DESC,
+    DENSE
+)
+
+Most Frequent Disaster Type =
+VAR TopTbl =
+    TOPN (
+        1,
+        VALUES ( dim_disaster_type[disaster_type] ),
+        [Total Disasters],
+        DESC,
+        dim_disaster_type[disaster_type],
+        ASC
+    )
+RETURN
+    CONCATENATEX ( TopTbl, dim_disaster_type[disaster_type], ", " )
+
+Top Affected Country =
+VAR TopTbl =
+    TOPN (
+        1,
+        VALUES ( dim_country[country] ),
+        [Total Economic Loss (USD)],
+        DESC,
+        dim_country[country],
+        ASC
+    )
+RETURN
+    CONCATENATEX ( TopTbl, dim_country[country], ", " )
+
+
+// ----------------------------------------------------------------------------
+// 5. DATA QUALITY & GOVERNANCE INDICATORS
+// ----------------------------------------------------------------------------
+
+Coord Mismatch Events =
+CALCULATE (
+    [Total Disasters],
+    fact_disasters[coord_matches_country_bbox] = 0
+)
+
+Coord Mismatch % =
+DIVIDE ( [Coord Mismatch Events], [Total Disasters], 0 )
+
+Zero Casualty Events =
+CALCULATE ( [Total Disasters], fact_disasters[casualties] = 0 )
+
+Historical Date Range Label =
+FORMAT ( MIN ( dim_date[date] ), "yyyy-MM-dd" )
+    & " to "
+    & FORMAT ( MAX ( dim_date[date] ), "yyyy-MM-dd" )
+
+Data Governance Badge =
+IF (
+    [Coord Mismatch %] > 0.5,
+    "WARNING: Raw lat/lon unaligned (" & FORMAT ( [Coord Mismatch %], "0.0%" ) & ") — Country centroids used on map",
+    "PASS: Coordinates aligned"
+)
+
+
+// ----------------------------------------------------------------------------
+// 6. LIVE OFFICIAL FEED MEASURES (USGS, NASA EONET v3, GDACS)
+// ----------------------------------------------------------------------------
+
+Live Total Events =
+COUNTROWS ( fact_live_events )
+
+Live USGS Earthquakes =
+CALCULATE ( [Live Total Events], fact_live_events[source] = "USGS" )
+
+Live NASA EONET Events =
+CALCULATE ( [Live Total Events], fact_live_events[source] = "NASA_EONET" )
+
+Live GDACS Alerts =
+CALCULATE ( [Live Total Events], fact_live_events[source] = "GDACS" )
+
+Live High-Alert Events =
+CALCULATE (
+    [Live Total Events],
+    fact_live_events[alert_level] IN { "Red", "Orange" }
+)
+
+Live Last Refreshed Label =
+VAR LastTS = MAX ( refresh_log[run_timestamp_utc] )
+RETURN
+    IF (
+        ISBLANK ( LastTS ),
+        "Not yet refreshed",
+        "Live feeds refreshed: " & LastTS
+    )
+
+
+// ----------------------------------------------------------------------------
+// 7. DYNAMIC TITLES & CONDITIONAL FORMATTING HELPERS
+// ----------------------------------------------------------------------------
+
+Dynamic Overview Subtitle =
+VAR SelCountry =
+    IF (
+        ISFILTERED ( dim_country[country] ),
+        CONCATENATEX ( VALUES ( dim_country[country] ), dim_country[country], ", " ),
+        "All 20 Countries"
+    )
+VAR SelType =
+    IF (
+        ISFILTERED ( dim_disaster_type[disaster_type] ),
+        CONCATENATEX ( VALUES ( dim_disaster_type[disaster_type] ), dim_disaster_type[disaster_type], ", " ),
+        "All 10 Disaster Types"
+    )
+RETURN
+    "Historical Portfolio Dataset (" & [Historical Date Range Label] & ")  |  " & SelCountry & "  |  " & SelType
+
+YoY Loss Color Hex =
+IF ( [Economic Loss YoY %] > 0, "#EF4444", "#10B981" )
+
+Efficiency Status Color Hex =
+SWITCH (
+    TRUE (),
+    [Avg Response Efficiency] >= 90, "#10B981",
+    [Avg Response Efficiency] >= 85, "#38BDF8",
+    [Avg Response Efficiency] >= 80, "#F59E0B",
+    "#EF4444"
+)

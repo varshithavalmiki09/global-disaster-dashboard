@@ -1,0 +1,13 @@
+check_name,metric_value,status,details
+Raw Records Loaded,50000,PASS,"All 50,000 rows parsed cleanly."
+Clean Records Exported,50000,PASS,No records dropped; schema validated.
+Missing / Null Values,0,PASS,0 nulls across all 12 source columns.
+Exact Duplicate Rows,0,PASS,0 exact full-row duplicates found.
+Same Date + Country + Type Rows,2299,INFO,Multiple events logged on same day/country/type; preserved as distinct event_id.
+Date Coverage (Calendar Days),2557 / 2557 (100%),PASS,Continuous daily coverage from 2018-01-01 to 2024-12-31.
+Invalid Date Parses,0,PASS,All dates valid ISO YYYY-MM-DD.
+"Lat/Lon Range Check ([-90,90], [-180,180])",0 out of range,PASS,"Coordinates sit inside [-59.99, 60.00] x [-170.00, 170.00]."
+Raw Coordinates Outside Country Bounds,49047 (98.09%),WARNING,Raw lat/lon appear randomly generated independent of country; use country centroids for maps.
+Zero-Casualty Events,136,INFO,Valid non-fatal events; loss_per_casualty_usd set to NULL to avoid divide-by-zero.
+Negative Numeric Values,0,PASS,All impact/response metrics are non-negative.
+Dataset Authenticity Note,Likely Synthetic / Simulated,WARNING,Near-uniform distributions across years/countries/types and unaligned lat/lon.

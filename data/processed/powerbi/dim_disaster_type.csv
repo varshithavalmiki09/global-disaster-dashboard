@@ -1,0 +1,11 @@
+disaster_type_id,disaster_type,category_group,is_climate_related
+1,Drought,Climatological,1
+2,Earthquake,Geophysical,0
+3,Extreme Heat,Meteorological,1
+4,Flood,Hydrological,1
+5,Hurricane,Meteorological,1
+6,Landslide,Geophysical,0
+7,Storm Surge,Hydrological,1
+8,Tornado,Meteorological,1
+9,Volcanic Eruption,Geophysical,0
+10,Wildfire,Climatological,1
