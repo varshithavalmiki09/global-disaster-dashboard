@@ -1,19 +1,19 @@
 {
-  "last_attempt_utc": "2026-12-29T01:28:26+00:00",
-  "last_successful_refresh_utc": "2026-12-29T01:28:26+00:00",
-  "total_live_events_stored": 653,
+  "last_attempt_utc": "2026-12-29T14:30:23+00:00",
+  "last_successful_refresh_utc": "2026-12-29T14:30:23+00:00",
+  "total_live_events_stored": 660,
   "sources": {
     "USGS": {
-      "run_timestamp_utc": "2026-12-29T01:28:26+00:00",
+      "run_timestamp_utc": "2026-12-29T14:30:23+00:00",
       "source": "USGS",
       "status": "SUCCESS",
       "records_fetched": 250,
-      "records_inserted": 8,
-      "records_updated": 242,
+      "records_inserted": 5,
+      "records_updated": 245,
       "error_message": ""
     },
     "NASA_EONET": {
-      "run_timestamp_utc": "2026-12-29T01:28:26+00:00",
+      "run_timestamp_utc": "2026-12-29T14:30:23+00:00",
       "source": "NASA_EONET",
       "status": "SUCCESS",
       "records_fetched": 200,
@@ -22,12 +22,12 @@
       "error_message": ""
     },
     "GDACS": {
-      "run_timestamp_utc": "2026-12-29T01:28:26+00:00",
+      "run_timestamp_utc": "2026-12-29T14:30:23+00:00",
       "source": "GDACS",
       "status": "SUCCESS",
-      "records_fetched": 117,
-      "records_inserted": 12,
-      "records_updated": 105,
+      "records_fetched": 119,
+      "records_inserted": 2,
+      "records_updated": 117,
       "error_message": ""
     }
   },
